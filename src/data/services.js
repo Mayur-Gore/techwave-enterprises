@@ -4,122 +4,122 @@ import aboutBanner from '../assets/images/about-banner.jpg';
 
 export const SERVICES = [
   {
-    id: 'web-application-development',
-    number: '01/',
-    title: 'Web Application Development',
-    shortDescription:
-      'Responsive, interactive web applications designed around business workflows and practical functionality.',
-    description:
-      'Responsive, interactive web applications designed around business workflows, user requirements, and practical functionality.',
-    capabilities: [
-      'Business workflow interfaces',
-      'Responsive application experiences',
-      'Maintainable frontend architecture',
-    ],
-    icon: 'AppWindow',
-    image: engineeringAbstract,
-    imageAlt: 'Abstract modular architecture representing web application development',
-  },
-  {
-    id: 'website-development',
-    number: '02/',
-    title: 'Website Development',
-    shortDescription:
-      'Professional websites designed to communicate your business clearly and perform smoothly across devices.',
-    description:
-      'Professional websites designed to communicate your business clearly and provide a smooth experience across devices.',
-    capabilities: [
-      'Responsive layouts',
-      'User-focused interfaces',
-      'Performance and accessibility considerations',
-    ],
-    icon: 'Globe',
-    image: aboutBanner,
-    imageAlt: 'Structured digital grid representing modern website development',
-  },
-  {
-    id: 'custom-software-development',
-    number: '03/',
-    title: 'Custom Software Development',
-    shortDescription:
-      'Purpose-built software solutions tailored to specific business processes and operational requirements.',
-    description:
-      'Purpose-built software solutions tailored to specific business processes and operational requirements.',
-    capabilities: [
-      'Business-specific functionality',
-      'Maintainable software structures',
-      'Workflow-oriented solutions',
-    ],
-    icon: 'Code2',
-    image: engineeringAbstract,
-    imageAlt: 'Isometric geometric layers representing custom software engineering',
-  },
-  {
     id: 'ai-agents-agentic-development',
-    number: '04/',
-    title: 'AI Agents & Agentic Development',
+    number: '01/',
+    title: 'AI Agents & Multi-Agent Systems',
     shortDescription:
-      'AI-powered agents and agentic workflows designed to support appropriate tasks and tool integrations.',
+      'Production-grade autonomous AI agents engineered with tool-calling, private RAG memory, and human-in-the-loop guardrails.',
     description:
-      'AI-powered agents and agentic workflows designed to support appropriate tasks, tool integrations, and business processes.',
+      'We design and deploy goal-driven AI agents and multi-agent orchestrations that reason over live enterprise data, invoke APIs safely, and execute complex workflows end to end.',
     capabilities: [
-      'AI-assisted workflows',
-      'Task-oriented agents',
-      'Tool and service integration',
+      'Autonomous task & research agents',
+      'Multi-agent orchestration & tool-calling',
+      'Private RAG knowledge bases & guardrails',
     ],
     icon: 'Bot',
     image: automationAbstract,
-    imageAlt: 'Connected nodes representing AI agents and agentic workflows',
+    imageAlt: 'Connected nodes representing autonomous AI agents and multi-agent orchestration',
+  },
+  {
+    id: 'agentic-transformation',
+    number: '02/',
+    title: 'Agentic Transformation & Strategy',
+    shortDescription:
+      'End-to-end operational transformation that turns manual, siloed workflows into supervised agent-native systems.',
+    description:
+      'We partner with leadership and operations teams to audit legacy processes, design target agentic architectures, and roll out governed AI systems with measurable operational ROI.',
+    capabilities: [
+      'Workflow audit & automation roadmap',
+      'Human-in-the-loop governance & SLAs',
+      'Evaluation benchmarks & telemetry',
+    ],
+    icon: 'Sparkles',
+    image: aboutBanner,
+    imageAlt: 'Architectural grid representing enterprise agentic transformation',
+  },
+  {
+    id: 'engineering-automation',
+    number: '03/',
+    title: 'Engineering & DevOps Automation',
+    shortDescription:
+      'Automated CI/CD pipelines, AI-assisted QA & code verification, and infrastructure workflows built for engineering velocity.',
+    description:
+      'We eliminate engineering toil through automated build-test-deploy pipelines, intelligent PR and regression checks, and reliable cloud-native infrastructure orchestration.',
+    capabilities: [
+      'CI/CD & release pipeline automation',
+      'Automated QA, testing & code checks',
+      'Observability, alerting & incident triage',
+    ],
+    icon: 'GitBranch',
+    image: engineeringAbstract,
+    imageAlt: 'Modular engineering layers representing DevOps and engineering automation',
+  },
+  {
+    id: 'business-services',
+    number: '04/',
+    title: 'Intelligent Business Services',
+    shortDescription:
+      'AI-powered operational services for document intelligence, CRM/ERP sync, client onboarding, and executive reporting.',
+    description:
+      'We build dependable business service automations that extract, validate, and route operational data across finance, support, and delivery—freeing teams for high-value decisions.',
+    capabilities: [
+      'Document & invoice intelligence',
+      'CRM, ERP & support desk automation',
+      'Automated reporting & ops dashboards',
+    ],
+    icon: 'Briefcase',
+    image: automationAbstract,
+    imageAlt: 'Connected workflow nodes representing intelligent business services',
   },
   {
     id: 'ai-workflow-automation',
     number: '05/',
     title: 'AI & Workflow Automation',
     shortDescription:
-      'Automation solutions that connect business processes and reduce repetitive manual work.',
+      'Event-driven automation connecting your apps, databases, and communication channels to eliminate repetitive manual work.',
     description:
-      'Automation solutions that help connect business processes and reduce repetitive manual work.',
+      'Robust webhook, queue, and API-driven automations that synchronize data and trigger intelligent actions across your entire software stack.',
     capabilities: [
-      'Workflow automation',
-      'Process integration',
-      'Repetitive-task assistance',
+      'Cross-platform workflow orchestration',
+      'Event-driven API & webhook pipelines',
+      'Exception handling & audit logging',
     ],
     icon: 'Workflow',
     image: automationAbstract,
     imageAlt: 'Interconnected geometric blocks representing workflow automation',
   },
   {
-    id: 'cloud-api-development',
+    id: 'web-application-development',
     number: '06/',
-    title: 'Cloud & API Development',
+    title: 'Web Applications & Agentic Interfaces',
     shortDescription:
-      'Connected application experiences supported by reliable API integration and cloud-oriented development.',
+      'High-performance React web applications, agent control planes, and interactive operational portals built around real workflows.',
     description:
-      'Connected application experiences supported by API integration and cloud-oriented development.',
+      'Modern, responsive web applications and human-in-the-loop command centers designed for clarity, speed, and seamless interaction with underlying AI and business systems.',
     capabilities: [
-      'API integration',
-      'Connected systems',
-      'Maintainable application architecture',
+      'Agent control planes & ops portals',
+      'Responsive React & TypeScript interfaces',
+      'Real-time status & approval workflows',
     ],
-    icon: 'CloudCog',
-    image: aboutBanner,
-    imageAlt: 'Architectural network pathways representing cloud and API development',
+    icon: 'AppWindow',
+    image: engineeringAbstract,
+    imageAlt: 'Abstract modular architecture representing web application development',
   },
   {
     id: 'custom-enterprise-solutions',
     number: '07/',
-    title: 'Custom Enterprise Solutions',
+    title: 'Custom Enterprise & Cloud Architecture',
     shortDescription:
-      'Technology solutions tailored to organizational workflows, operational requirements, and integration needs.',
+      'Scalable custom software, APIs, and cloud-oriented architectures tailored to complex organizational requirements.',
     description:
-      'Technology solutions tailored to organizational workflows, operational requirements, and integration needs.',
+      'Purpose-built enterprise software and secure API backbones engineered for long-term maintainability, system integration, and organizational scale.',
     capabilities: [
-      'Business process requirements',
-      'System integration needs',
-      'Organization-focused solutions',
+      'Custom enterprise software & APIs',
+      'Legacy system modernization & integration',
+      'Cloud-native security & scalability',
     ],
     icon: 'Building2',
-    image: engineeringAbstract,
-    imageAlt: 'Structured enterprise layers representing custom enterprise solutions',
+    image: aboutBanner,
+    imageAlt: 'Structured enterprise layers representing custom enterprise and cloud architecture',
   },
 ];

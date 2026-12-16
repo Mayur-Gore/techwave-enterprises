@@ -8,9 +8,9 @@ import { usePageMeta } from '../hooks/usePageMeta';
 
 export default function Services() {
   usePageMeta({
-    title: 'Services | Techwave Enterprises',
+    title: 'Services | AI Agents, Agentic Transformation & Automation — Techwave Enterprises',
     description:
-      'Explore Techwave Enterprises services: Web Application Development, Website Development, Custom Software, AI Agents, Workflow Automation, Cloud & APIs, and Enterprise Solutions.',
+      'Explore Techwave Enterprises services: AI Agents & Multi-Agent Systems, Agentic Transformation, Engineering Automation, Business Services, and Enterprise Architecture.',
     path: '/services',
   });
 
@@ -55,7 +55,8 @@ export default function Services() {
           </Reveal>
           <Reveal variant="up" delayIndex={2}>
             <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#273444] sm:text-lg">
-              Digital solutions designed to help businesses build, connect, automate, and grow.
+              Autonomous AI agents, agentic transformation, engineering automation, and
+              intelligent business services engineered for measurable impact.
             </p>
           </Reveal>
         </div>

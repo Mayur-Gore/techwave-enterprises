@@ -6,8 +6,8 @@ import SecondaryButton from '../shared/SecondaryButton';
 
 export default function ContactSection({
   id = 'contact',
-  heading = "Have an Idea? Let's Build It.",
-  description = 'Tell us about your business requirements and explore how Techwave Enterprises can help.',
+  heading = "Ready for Agentic Transformation? Let's Build.",
+  description = 'Share your operational bottlenecks or automation goals and explore how our AI agents and engineering systems can scale your business.',
 }) {
   return (
     <section

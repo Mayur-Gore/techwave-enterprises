@@ -2,7 +2,7 @@ export const COMPANY = {
   name: 'Techwave Enterprises',
   tagline: 'Powering Your Industry.',
   description:
-    'Techwave Enterprises builds modern web applications, custom software, and AI-powered solutions that help businesses innovate, automate, and grow.',
+    'Techwave Enterprises engineers autonomous AI agents, agentic transformation programs, intelligent business services, and engineering automation systems for modern organizations.',
   phoneDisplay: '+91 83560 58098',
   phoneHref: 'tel:+918356058098',
   email: 'support@techwaveenterprises.com',
@@ -20,84 +20,170 @@ export const NAV_LINKS = [
 
 export const PRINCIPLES = [
   {
-    title: 'Business-Driven Solutions',
-    description: 'Every system is structured around practical operational goals and clear business outcomes.',
-    icon: 'Target',
-  },
-  {
-    title: 'Maintainable Architecture',
-    description: 'Clean, modular codebases engineered for long-term clarity, stability, and evolution.',
-    icon: 'Layers',
-  },
-  {
-    title: 'Intelligent Automation',
-    description: 'Thoughtful application of AI agents and workflow automation where it saves real effort.',
+    title: 'Agent-First Architecture',
+    description:
+      'Multi-agent systems engineered with structured tool-calling, persistent memory, and deterministic fallbacks.',
     icon: 'Cpu',
   },
   {
-    title: 'Reliable User Experiences',
-    description: 'Accessible, responsive interfaces built to feel fast and dependable across devices.',
+    title: 'Agentic Transformation',
+    description:
+      'Re-architecting manual, siloed business operations into autonomous, human-supervised digital workflows.',
+    icon: 'Layers',
+  },
+  {
+    title: 'Engineering Automation',
+    description:
+      'Automated CI/CD, QA verification, and telemetry pipelines that accelerate delivery and eliminate toil.',
+    icon: 'Target',
+  },
+  {
+    title: 'Enterprise Guardrails',
+    description:
+      'Role-based access, audit trails, and human-in-the-loop checkpoints built into every production deployment.',
     icon: 'ShieldCheck',
   },
 ];
 
 export const ABOUT_HIGHLIGHTS = [
   {
-    title: 'Business-Focused Development',
-    description: 'Software decisions grounded in your workflows, users, and operational priorities.',
+    title: 'Production-Ready AI Agents',
+    description:
+      'Custom autonomous agents integrated directly with your CRMs, ERPs, databases, and internal APIs—not fragile demos.',
   },
   {
-    title: 'Modern Engineering',
-    description: 'Responsive web standards, maintainable component architecture, and clean API integration.',
+    title: 'End-to-End Agentic Transformation',
+    description:
+      'From workflow discovery and ROI modeling to multi-agent orchestration and team enablement across departments.',
   },
   {
-    title: 'Practical AI & Automation',
-    description: 'Agentic workflows and process automation applied where they deliver measurable utility.',
+    title: 'Engineering & Business Automation',
+    description:
+      'Connecting software engineering pipelines with real-time business services to scale output without scaling headcount.',
   },
 ];
 
 export const CAPABILITY_STRIP = [
-  'Web Development',
-  'Custom Software',
-  'AI Solutions',
-  'Workflow Automation',
-  'Cloud & API Development',
+  'Autonomous AI Agents',
+  'Agentic Transformation',
+  'Engineering Automation',
+  'Intelligent Business Services',
+  'Cloud & API Orchestration',
 ];
 
 export const PROCESS_STEPS = [
   {
     number: '01',
-    title: 'Understand Requirements',
+    title: 'Workflow & Opportunity Audit',
     description:
-      'Identify business needs, user expectations, and the problem the solution must address.',
+      'Map high-friction manual processes, data silos, and engineering bottlenecks to pinpoint high-ROI agentic use cases.',
     icon: 'Search',
   },
   {
     number: '02',
-    title: 'Plan the Solution',
+    title: 'Agentic Architecture Blueprint',
     description:
-      'Define an appropriate structure, priorities, and implementation approach.',
+      'Design agent roles, tool integrations, memory boundaries, evaluation criteria, and human-in-the-loop guardrails.',
     icon: 'Compass',
   },
   {
     number: '03',
-    title: 'Design the Experience',
+    title: 'Build Agents & Control Planes',
     description:
-      'Create clear, usable interfaces that support the intended workflows.',
+      'Develop autonomous agents, orchestration pipelines, and clean operational dashboards tailored to your team.',
     icon: 'Layout',
   },
   {
     number: '04',
-    title: 'Develop and Integrate',
+    title: 'Automate & Integrate Systems',
     description:
-      'Build the solution using suitable technologies and integrate the required components.',
+      'Connect agents to your existing APIs, CI/CD pipelines, CRMs, and enterprise data stores with full observability.',
     icon: 'Code2',
   },
   {
     number: '05',
-    title: 'Test and Refine',
+    title: 'Evaluate, Harden & Scale',
     description:
-      'Review functionality, usability, responsiveness, and implementation quality, then make improvements where needed.',
+      'Benchmark accuracy, latency, and safety in production, then expand autonomous capabilities across business units.',
     icon: 'CheckCircle2',
+  },
+];
+
+export const AGENTIC_PILLARS = [
+  {
+    id: 'ai-agents',
+    label: 'AI Agents',
+    badge: 'Autonomous Execution',
+    title: 'Goal-Driven Multi-Agent Systems',
+    summary:
+      'Deploy specialized AI agents that reason over your live business data, invoke internal tools, and complete multi-step tasks with verifiable accuracy.',
+    pipeline: [
+      { step: '01 / Ingest', detail: 'Live tickets, documents, & API events' },
+      { step: '02 / Reason', detail: 'Tool-calling, RAG memory & policy checks' },
+      { step: '03 / Execute', detail: 'Verified actions & audit-logged updates' },
+    ],
+    outcomes: [
+      '24/7 autonomous triage, research, and task execution',
+      'Human-in-the-loop approval for high-stakes actions',
+      'Grounded in your private knowledge base & APIs',
+    ],
+    ctaTo: '/services#ai-agents-agentic-development',
+  },
+  {
+    id: 'agentic-transformation',
+    label: 'Agentic Transformation',
+    badge: 'Operating Model Shift',
+    title: 'Re-Architecting Legacy Workflows',
+    summary:
+      'Move beyond isolated chatbots. We redesign core operational processes so human teams supervise fleets of coordinated agents across departments.',
+    pipeline: [
+      { step: '01 / Audit', detail: 'Bottleneck & manual handoff mapping' },
+      { step: '02 / Orchestrate', detail: 'Multi-agent handoffs & SLA routing' },
+      { step: '03 / Govern', detail: 'Telemetry, cost control & compliance' },
+    ],
+    outcomes: [
+      'Eliminate cross-team copy-paste & manual handoffs',
+      'Clear governance, observability, and ROI tracking',
+      'Seamless adoption alongside existing enterprise tools',
+    ],
+    ctaTo: '/services#agentic-transformation',
+  },
+  {
+    id: 'engineering-automation',
+    label: 'Engineering Automation',
+    badge: 'Velocity & Reliability',
+    title: 'Automated Delivery & QA Pipelines',
+    summary:
+      'Accelerate software engineering with automated CI/CD workflows, AI-assisted code review and test generation, and self-healing infrastructure.',
+    pipeline: [
+      { step: '01 / Trigger', detail: 'PRs, commits & environment events' },
+      { step: '02 / Verify', detail: 'Automated QA, security & regression gates' },
+      { step: '03 / Ship', detail: 'Zero-downtime releases & telemetry' },
+    ],
+    outcomes: [
+      'Faster release cycles with consistent quality gates',
+      'Automated test suites, linting & environment provisioning',
+      'Proactive incident triage and log summarization',
+    ],
+    ctaTo: '/services#engineering-automation',
+  },
+  {
+    id: 'business-services',
+    label: 'Business Services',
+    badge: 'Operational Scale',
+    title: 'Intelligent Business Operations',
+    summary:
+      'Automate high-volume business services—from invoice and document intelligence to CRM enrichment, onboarding, and executive reporting.',
+    pipeline: [
+      { step: '01 / Capture', detail: 'Emails, PDFs, forms & ERP records' },
+      { step: '02 / Process', detail: 'Extraction, validation & routing' },
+      { step: '03 / Sync', detail: 'Real-time dashboards & system updates' },
+    ],
+    outcomes: [
+      'Hours of manual data entry reduced to seconds',
+      'Unified visibility across finance, ops & client delivery',
+      'Reliable SLAs with exception-only human review',
+    ],
+    ctaTo: '/services#business-services',
   },
 ];

@@ -31,28 +31,28 @@ const PILLARS = [
 
 const EXPERTISE_CARDS = [
   {
-    title: 'Web & Digital Experiences',
+    title: 'AI Agents & Agentic Systems',
     description:
-      'Responsive websites and interactive web applications designed around user needs.',
-    image: heroAiImg,
-    imageAlt: 'Geometric web architecture representing modern digital experiences',
-    to: '/services#web-application-development',
-  },
-  {
-    title: 'Software & Integration',
-    description:
-      'Custom software solutions and connected application experiences tailored to business requirements.',
-    image: engineeringImg,
-    imageAlt: 'Layered isometric blocks representing custom software and integration',
-    to: '/services#custom-software-development',
-  },
-  {
-    title: 'AI & Automation',
-    description:
-      'Practical AI-powered capabilities and automated workflows designed to assist business processes.',
+      'Autonomous, tool-calling AI agents and multi-agent orchestrations grounded in your enterprise data.',
     image: automationImg,
-    imageAlt: 'Connected workflow nodes representing AI and process automation',
+    imageAlt: 'Connected workflow nodes representing AI agents and agentic systems',
     to: '/services#ai-agents-agentic-development',
+  },
+  {
+    title: 'Engineering & DevOps Automation',
+    description:
+      'Automated CI/CD pipelines, AI-assisted QA verification, and resilient cloud-native delivery.',
+    image: engineeringImg,
+    imageAlt: 'Layered isometric blocks representing engineering automation',
+    to: '/services#engineering-automation',
+  },
+  {
+    title: 'Intelligent Business Services',
+    description:
+      'End-to-end automation for document intelligence, CRM/ERP workflows, and executive operations.',
+    image: heroAiImg,
+    imageAlt: 'Geometric architecture representing intelligent business services',
+    to: '/services#business-services',
   },
 ];
 
@@ -89,13 +89,13 @@ export default function About() {
                   </Reveal>
                   <Reveal variant="up" delayIndex={1}>
                     <h1 className="font-display text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
-                      Technology Built Around Your Business.
+                      Engineering Autonomous Systems for Modern Business.
                     </h1>
                   </Reveal>
                   <Reveal variant="up" delayIndex={2}>
                     <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/85 sm:text-base lg:text-lg">
-                      We develop digital solutions that connect practical business needs with
-                      modern software engineering and intelligent automation.
+                      We partner with organizations to design AI agents, lead agentic
+                      transformation, and automate engineering and business operations.
                     </p>
                   </Reveal>
                 </div>

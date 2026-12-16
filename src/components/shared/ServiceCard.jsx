@@ -3,10 +3,13 @@ import {
   AppWindow,
   ArrowRight,
   Bot,
+  Briefcase,
   Building2,
   CloudCog,
   Code2,
+  GitBranch,
   Globe,
+  Sparkles,
   Workflow,
 } from 'lucide-react';
 import Reveal from './Reveal';
@@ -19,6 +22,9 @@ const ICON_MAP = {
   Workflow,
   CloudCog,
   Building2,
+  Sparkles,
+  GitBranch,
+  Briefcase,
 };
 
 export default function ServiceCard({ service, index = 0, dark = true }) {
