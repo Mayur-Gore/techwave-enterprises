@@ -128,6 +128,12 @@ export const AGENTIC_PILLARS = [
       'Grounded in your private knowledge base & APIs',
     ],
     ctaTo: '/services#ai-agents-agentic-development',
+    trace: [
+      { agent: 'supervisor.agent', action: 'Parsed inbound request & loaded domain context', status: 'ok' },
+      { agent: 'rag.retriever', action: 'Retrieved 4 verified policy chunks (hybrid search)', status: 'ok' },
+      { agent: 'tool.mcp_client', action: 'Executed CRM + ticket lookup via scoped API token', status: 'ok' },
+      { agent: 'guardrail.eval', action: 'Confidence 0.98 • Audit log committed', status: 'verified' },
+    ],
   },
   {
     id: 'agentic-transformation',
@@ -147,6 +153,12 @@ export const AGENTIC_PILLARS = [
       'Seamless adoption alongside existing enterprise tools',
     ],
     ctaTo: '/services#agentic-transformation',
+    trace: [
+      { agent: 'workflow.mapper', action: 'Identified 3 manual handoff bottlenecks in ops queue', status: 'ok' },
+      { agent: 'orchestrator', action: 'Routed subtask to Finance & Compliance sub-agents', status: 'ok' },
+      { agent: 'hitl.checkpoint', action: 'Human approval gate triggered for threshold > $10k', status: 'ok' },
+      { agent: 'telemetry.sla', action: 'Cycle time reduced 74% • Full audit trail saved', status: 'verified' },
+    ],
   },
   {
     id: 'engineering-automation',
@@ -166,6 +178,12 @@ export const AGENTIC_PILLARS = [
       'Proactive incident triage and log summarization',
     ],
     ctaTo: '/services#engineering-automation',
+    trace: [
+      { agent: 'git.webhook', action: 'Detected PR #142 targeting main branch', status: 'ok' },
+      { agent: 'qa.agent', action: 'Generated & ran 38 regression + API contract tests', status: 'ok' },
+      { agent: 'sec.scanner', action: 'Static analysis & dependency audit passed (0 issues)', status: 'ok' },
+      { agent: 'release.bot', action: 'Zero-downtime deploy verified • Telemetry nominal', status: 'verified' },
+    ],
   },
   {
     id: 'business-services',
@@ -185,5 +203,42 @@ export const AGENTIC_PILLARS = [
       'Reliable SLAs with exception-only human review',
     ],
     ctaTo: '/services#business-services',
+    trace: [
+      { agent: 'doc.extractor', action: 'Parsed 18 vendor PDFs & normalized line items', status: 'ok' },
+      { agent: 'erp.validator', action: 'Cross-checked PO numbers against ERP ledger', status: 'ok' },
+      { agent: 'exception.agent', action: 'Flagged 1 discrepancy for finance review', status: 'ok' },
+      { agent: 'sync.publisher', action: 'Updated executive dashboard & accounting sync', status: 'verified' },
+    ],
+  },
+];
+
+export const AGENTIC_STACK = [
+  {
+    layer: '01 / REASONING',
+    title: 'Multi-Agent Orchestration',
+    description:
+      'Planner, supervisor, and specialist agents collaborating with deterministic state machines and structured outputs.',
+    tags: ['Task Planning', 'Tool Calling', 'Human-in-the-Loop'],
+  },
+  {
+    layer: '02 / MEMORY',
+    title: 'Enterprise RAG & Context',
+    description:
+      'Hybrid vector + keyword retrieval over private documents, databases, and live operational knowledge.',
+    tags: ['Vector Search', 'Document Parsing', 'Scoped Context'],
+  },
+  {
+    layer: '03 / CONNECTORS',
+    title: 'MCP & System Integrations',
+    description:
+      'Secure, permissioned tool connectors bridging agents with CRMs, ERPs, GitHub, Slack, and internal APIs.',
+    tags: ['MCP Servers', 'REST & GraphQL', 'Event Webhooks'],
+  },
+  {
+    layer: '04 / GOVERNANCE',
+    title: 'Evals, Guardrails & Telemetry',
+    description:
+      'Automated evaluation suites, policy guardrails, latency tracking, and immutable audit logs for production safety.',
+    tags: ['Policy Checks', 'Audit Trails', 'Cost & Latency Ops'],
   },
 ];

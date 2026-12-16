@@ -54,8 +54,8 @@ export default function Clients() {
 
       {/* Section 4: Contact CTA */}
       <ContactSection
-        heading="Interested in Working With Us?"
-        description="Contact Techwave Enterprises to discuss your business requirements and potential technology solutions."
+        heading="Partner With Our Agentic Engineering Team"
+        description="Contact Techwave Enterprises to explore how autonomous AI agents and engineering automation can support your organization."
       />
     </div>
   );

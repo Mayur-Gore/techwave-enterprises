@@ -1,6 +1,7 @@
-import { useState } from 'react';
-import { ArrowRight, Bot, Briefcase, Check, GitBranch, Sparkles } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ArrowRight, Bot, Briefcase, Check, GitBranch, Play, Sparkles, Terminal } from 'lucide-react';
 import { AGENTIC_PILLARS } from '../../data/siteConfig';
+import { usePrefersReducedMotion } from '../../hooks/useScrollReveal';
 import Reveal from '../shared/Reveal';
 import SectionHeading from '../shared/SectionHeading';
 import SecondaryButton from '../shared/SecondaryButton';
@@ -13,9 +14,30 @@ const PILLAR_ICONS = {
 };
 
 export default function AgenticShowcase() {
+  const prefersReducedMotion = usePrefersReducedMotion();
   const [activeId, setActiveId] = useState(AGENTIC_PILLARS[0].id);
+  const [visibleSteps, setVisibleSteps] = useState(4);
+  const [runCounter, setRunCounter] = useState(0);
+
   const active =
     AGENTIC_PILLARS.find((pillar) => pillar.id === activeId) || AGENTIC_PILLARS[0];
+  const traceSteps = active.trace || [];
+
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      setVisibleSteps(traceSteps.length);
+      return undefined;
+    }
+
+    setVisibleSteps(1);
+    const timers = traceSteps.slice(1).map((_, idx) =>
+      window.setTimeout(() => {
+        setVisibleSteps(idx + 2);
+      }, (idx + 1) * 320)
+    );
+
+    return () => timers.forEach((timer) => window.clearTimeout(timer));
+  }, [activeId, runCounter, prefersReducedMotion, traceSteps.length]);
 
   return (
     <section
@@ -126,8 +148,8 @@ export default function AgenticShowcase() {
               </div>
             </div>
 
-            {/* 3-Stage Execution Pipeline */}
-            <div className="lg:col-span-7">
+            {/* 3-Stage Execution Pipeline + Live Agent Trace */}
+            <div className="space-y-5 lg:col-span-7">
               <div className="rounded-2xl border border-[#123B70]/10 bg-white p-5 shadow-sm sm:p-7">
                 <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#273444]/60">
                   Execution Pipeline
@@ -156,6 +178,60 @@ export default function AgenticShowcase() {
                     </div>
                   ))}
                 </div>
+              </div>
+
+              {/* Live Agent Execution Trace */}
+              <div className="rounded-2xl border border-[#123B70]/15 bg-[#123B70] p-5 text-white shadow-sm sm:p-6">
+                <div className="flex items-center justify-between gap-4 border-b border-white/12 pb-3.5">
+                  <div className="flex items-center gap-2.5">
+                    <Terminal className="h-4 w-4 text-[#F07832]" aria-hidden="true" />
+                    <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-white/85">
+                      Agent Execution Trace
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setRunCounter((c) => c + 1)}
+                    className="inline-flex items-center gap-1.5 rounded-md border border-white/20 bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-white transition-colors duration-200 hover:border-[#F07832] hover:bg-[#F07832]"
+                  >
+                    <Play className="h-3 w-3" aria-hidden="true" />
+                    <span>Simulate Run</span>
+                  </button>
+                </div>
+
+                <ul className="mt-3.5 space-y-2.5 font-mono text-xs">
+                  {traceSteps.map((entry, idx) => {
+                    const isShown = idx < visibleSteps;
+                    return (
+                      <li
+                        key={entry.agent}
+                        className={`flex flex-wrap items-center justify-between gap-2 rounded-lg border border-white/8 bg-white/5 px-3 py-2 transition-all duration-300 ${
+                          isShown ? 'translate-y-0 opacity-100' : 'translate-y-1 opacity-25'
+                        }`}
+                      >
+                        <div className="flex min-w-0 items-center gap-2.5">
+                          <span
+                            className={`h-2 w-2 shrink-0 rounded-full ${
+                              entry.status === 'verified' ? 'bg-emerald-400' : 'bg-[#F07832]'
+                            }`}
+                            aria-hidden="true"
+                          />
+                          <span className="shrink-0 font-semibold text-[#F07832]">
+                            [{entry.agent}]
+                          </span>
+                          <span className="truncate text-white/85">{entry.action}</span>
+                        </div>
+                        <span
+                          className={`shrink-0 text-[10px] font-bold uppercase tracking-wider ${
+                            entry.status === 'verified' ? 'text-emerald-300' : 'text-white/55'
+                          }`}
+                        >
+                          {entry.status === 'verified' ? 'VERIFIED' : 'DONE'}
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
               </div>
             </div>
           </div>

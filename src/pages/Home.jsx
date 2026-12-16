@@ -5,6 +5,7 @@ import automationImg from '../assets/images/automation-abstract.jpg';
 import { Link } from 'react-router-dom';
 import ContactSection from '../components/contact/ContactSection';
 import AgenticShowcase from '../components/home/AgenticShowcase';
+import AgentStackSection from '../components/home/AgentStackSection';
 import ClientCard from '../components/shared/ClientCard';
 import MarqueeStrip from '../components/shared/MarqueeStrip';
 import PrimaryButton from '../components/shared/PrimaryButton';
@@ -72,6 +73,21 @@ export default function Home() {
                 <span>Explore Capabilities</span>
               </SecondaryButton>
             </div>
+
+            <div className="hero-actions-enter delay-4 mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-[#273444]/75">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+                Multi-Agent Orchestration
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#F07832]" aria-hidden="true" />
+                MCP &amp; Tool Calling
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#123B70]" aria-hidden="true" />
+                Human-in-the-Loop Guardrails
+              </span>
+            </div>
           </div>
 
           {/* Center Column: Minimalist Dummy Robot Visual */}
@@ -101,6 +117,15 @@ export default function Home() {
           <div className="flex flex-col gap-6 lg:col-span-3">
             <Reveal variant="up" delayIndex={2}>
               <div className="float-card rounded-2xl border border-[#123B70]/12 bg-white p-4 shadow-sm">
+                <div className="mb-3 flex items-center justify-between px-1">
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#273444]/60">
+                    Agentic Runtime
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+                    Active
+                  </span>
+                </div>
                 <Link
                   to="/services#ai-agents-agentic-development"
                   className="group flex items-center gap-3 rounded-xl border border-[#123B70]/10 bg-[#F1F5F9]/70 p-3 transition-all duration-300 hover:border-[#F07832]"
@@ -269,6 +294,9 @@ export default function Home() {
 
       {/* Section 3.5: Interactive Agentic Architecture Showcase */}
       <AgenticShowcase />
+
+      {/* Section 3.75: Agentic Engineering Stack */}
+      <AgentStackSection />
 
       {/* Section 4: Dark Navy Services Preview */}
       <section className="bg-[#123B70] py-18 text-white sm:py-24">
