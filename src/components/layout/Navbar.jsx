@@ -43,8 +43,8 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav aria-label="Main navigation" className="hidden items-center gap-8 md:flex">
-          <ul className="flex items-center gap-7">
+        <nav aria-label="Main navigation" className="hidden items-center gap-6 md:flex lg:gap-8">
+          <ul className="flex items-center gap-5 lg:gap-7">
             {NAV_LINKS.map((item) => (
               <li key={item.to}>
                 <NavLink
@@ -97,7 +97,7 @@ export default function Navbar() {
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation"
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#123B70]/15 text-[#123B70] transition-colors duration-200 hover:bg-[#F1F5F9] md:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#123B70]/15 text-[#123B70] transition-colors duration-200 hover:bg-[#F1F5F9] md:hidden"
         >
           {mobileOpen ? (
             <X className="h-5 w-5 transition-transform duration-200" aria-hidden="true" />
@@ -111,8 +111,8 @@ export default function Navbar() {
       <div
         id="mobile-navigation"
         aria-hidden={!mobileOpen}
-        className={`overflow-hidden border-t border-[#123B70]/10 bg-white transition-all duration-250 md:hidden ${
-          mobileOpen ? 'max-h-96 opacity-100' : 'max-h-0 border-t-0 opacity-0 pointer-events-none'
+        className={`overflow-y-auto border-t border-[#123B70]/10 bg-white transition-all duration-250 md:hidden ${
+          mobileOpen ? 'max-h-[calc(100dvh-4.5rem)] opacity-100' : 'max-h-0 overflow-hidden border-t-0 opacity-0 pointer-events-none'
         }`}
       >
         <nav aria-label="Mobile navigation" className="mx-auto max-w-7xl px-4 py-4 sm:px-6">
@@ -125,7 +125,7 @@ export default function Navbar() {
                   end={item.to === '/'}
                   tabIndex={mobileOpen ? 0 : -1}
                   className={({ isActive }) =>
-                    `flex items-center justify-between rounded-lg px-3.5 py-2.5 text-sm font-semibold transition-colors duration-150 ${
+                    `flex min-h-11 items-center justify-between rounded-lg px-3.5 py-3 text-sm font-semibold transition-colors duration-150 ${
                       isActive
                         ? 'bg-[#F1F5F9] text-[#123B70]'
                         : 'text-[#273444] hover:bg-[#F1F5F9]/70 hover:text-[#123B70]'

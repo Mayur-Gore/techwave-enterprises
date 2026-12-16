@@ -41,15 +41,15 @@ export default function Home() {
           aria-hidden="true"
           className="pointer-events-none absolute -top-24 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-[#F1F5F9] opacity-80 blur-3xl"
         />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 md:grid-cols-12 lg:gap-8 lg:px-8">
           {/* Left Column: Brand Copy & CTAs */}
-          <div className="lg:col-span-5">
-            <p className="hero-text-enter delay-1 mb-4 inline-flex items-center gap-2 rounded-full border border-[#123B70]/12 bg-[#F1F5F9] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#123B70]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#F07832]" aria-hidden="true" />
-              AI AGENTS &bull; AGENTIC TRANSFORMATION &bull; AUTOMATION
+          <div className="md:col-span-12 lg:col-span-5">
+            <p className="hero-text-enter delay-1 mb-4 inline-flex max-w-full items-center gap-2 rounded-full border border-[#123B70]/12 bg-[#F1F5F9] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#123B70] sm:px-3.5 sm:text-[11px] sm:tracking-[0.18em]">
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#F07832]" aria-hidden="true" />
+              <span>AI AGENTS &bull; AGENTIC TRANSFORMATION &bull; AUTOMATION</span>
             </p>
 
-            <h1 className="font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-[#123B70] sm:text-5xl">
+            <h1 className="font-display text-[clamp(1.85rem,6.5vw,3.15rem)] font-extrabold leading-[1.08] tracking-tight text-[#123B70]">
               <span className="hero-word delay-1">Autonomous</span>
               <span className="hero-word delay-2">AI Agents &amp;</span>
               <span className="hero-word delay-3 text-[#F07832]">Agentic Transformation.</span>
@@ -61,15 +61,15 @@ export default function Home() {
               services that turn manual operations into autonomous systems.
             </p>
 
-            <div className="hero-actions-enter delay-4 mt-8 flex flex-wrap items-center gap-3.5">
-              <PrimaryButton href="#contact">
+            <div className="hero-actions-enter delay-4 mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
+              <PrimaryButton href="#contact" className="w-full sm:w-auto">
                 <span>Start Your Transformation</span>
                 <ArrowRight
                   className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
                   aria-hidden="true"
                 />
               </PrimaryButton>
-              <SecondaryButton to="/services" variant="light">
+              <SecondaryButton to="/services" variant="light" className="w-full sm:w-auto">
                 <span>Explore Capabilities</span>
               </SecondaryButton>
             </div>
@@ -91,10 +91,10 @@ export default function Home() {
           </div>
 
           {/* Center Column: Minimalist Dummy Robot Visual */}
-          <div className="relative flex justify-center lg:col-span-4">
+          <div className="relative flex justify-center md:col-span-6 lg:col-span-4">
             <div
               aria-hidden="true"
-              className="orbital-ring pointer-events-none absolute -top-4 -right-6 h-64 w-64 rounded-full border border-[#123B70]/15 sm:h-72 sm:w-72"
+              className="orbital-ring pointer-events-none absolute -top-2 right-2 h-52 w-52 rounded-full border border-[#123B70]/15 sm:-top-4 sm:-right-4 sm:h-64 sm:w-64 lg:h-72 lg:w-72"
             >
               <span className="absolute top-1/2 -left-1.5 h-2.5 w-2.5 -translate-y-1/2 rounded-full bg-[#F07832]/75" />
             </div>
@@ -114,7 +114,7 @@ export default function Home() {
           </div>
 
           {/* Right Column: Capability Prompt Stack & Editorial Callout */}
-          <div className="flex flex-col gap-6 lg:col-span-3">
+          <div className="flex flex-col gap-6 md:col-span-6 lg:col-span-3">
             <Reveal variant="up" delayIndex={2}>
               <div className="float-card rounded-2xl border border-[#123B70]/12 bg-white p-4 shadow-sm">
                 <div className="mb-3 flex items-center justify-between px-1">

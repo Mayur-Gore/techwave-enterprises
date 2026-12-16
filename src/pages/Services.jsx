@@ -49,7 +49,7 @@ export default function Services() {
             </p>
           </Reveal>
           <Reveal variant="up" delayIndex={1}>
-            <h1 className="mt-3 font-display text-5xl font-extrabold tracking-tight text-[#123B70] sm:text-6xl lg:text-7xl">
+            <h1 className="mt-3 font-display text-[clamp(2.25rem,8vw,4.5rem)] font-extrabold tracking-tight text-[#123B70]">
               Services
             </h1>
           </Reveal>
@@ -89,9 +89,9 @@ export default function Services() {
                     onClick={() => handleToggle(service.id)}
                     className="group flex w-full items-center justify-between gap-4 px-5 py-5 text-left transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#F07832] sm:px-8 sm:py-6"
                   >
-                    <div className="flex min-w-0 flex-1 items-center gap-4 sm:gap-8">
+                    <div className="flex min-w-0 flex-1 items-center gap-3 sm:gap-8">
                       <span
-                        className={`w-10 shrink-0 font-display text-lg font-bold transition-colors duration-200 sm:text-xl ${
+                        className={`w-8 shrink-0 font-display text-base font-bold transition-colors duration-200 sm:w-10 sm:text-xl ${
                           isOpen
                             ? 'text-[#F07832]'
                             : 'text-[#273444]/45 group-hover:text-[#123B70]'
@@ -115,13 +115,13 @@ export default function Services() {
                         />
                       </div>
 
-                      <h2 className="font-display text-lg font-bold text-[#123B70] sm:text-2xl">
+                      <h2 className="min-w-0 font-display text-base font-bold break-words text-[#123B70] sm:text-2xl">
                         {service.title}
                       </h2>
                     </div>
 
                     <span
-                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-200 ${
+                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-all duration-200 ${
                         isOpen
                           ? 'rotate-180 border-[#F07832] bg-[#F07832] text-white'
                           : 'border-[#123B70]/15 bg-[#F1F5F9] text-[#123B70] group-hover:border-[#F07832] group-hover:text-[#F07832]'

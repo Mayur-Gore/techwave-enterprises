@@ -4,7 +4,7 @@ import Reveal from './Reveal';
 export default function ClientCard({ client, index = 0, featured = false }) {
   return (
     <Reveal variant="slide-up" delayIndex={index} stepMs={90} className="h-full">
-      <div className="group relative h-full pt-2 pl-2">
+      <div className="group relative h-full p-2">
         {/* Decorative orange offset outline inspired by the reference card composition */}
         <div
           aria-hidden="true"

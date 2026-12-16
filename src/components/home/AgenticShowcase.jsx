@@ -200,7 +200,7 @@ export default function AgenticShowcase() {
                   <button
                     type="button"
                     onClick={handleSimulateRun}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-white/20 bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-white transition-colors duration-200 hover:border-[#F07832] hover:bg-[#F07832]"
+                    className="inline-flex min-h-9 items-center gap-1.5 rounded-md border border-white/20 bg-white/10 px-3 py-1.5 text-[11px] font-semibold text-white transition-colors duration-200 hover:border-[#F07832] hover:bg-[#F07832]"
                   >
                     <Play className="h-3 w-3" aria-hidden="true" />
                     <span>Simulate Run</span>
@@ -213,11 +213,11 @@ export default function AgenticShowcase() {
                     return (
                       <li
                         key={entry.agent}
-                        className={`flex flex-wrap items-center justify-between gap-2 rounded-lg border border-white/8 bg-white/5 px-3 py-2 transition-all duration-300 ${
+                        className={`flex flex-col gap-1.5 rounded-lg border border-white/8 bg-white/5 px-3 py-2.5 transition-all duration-300 sm:flex-row sm:items-center sm:justify-between sm:gap-2 sm:py-2 ${
                           isShown ? 'translate-y-0 opacity-100' : 'translate-y-1 opacity-25'
                         }`}
                       >
-                        <div className="flex min-w-0 items-center gap-2.5">
+                        <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1 sm:flex-nowrap">
                           <span
                             className={`h-2 w-2 shrink-0 rounded-full ${
                               entry.status === 'verified' ? 'bg-emerald-400' : 'bg-[#F07832]'
@@ -227,10 +227,10 @@ export default function AgenticShowcase() {
                           <span className="shrink-0 font-semibold text-[#F07832]">
                             [{entry.agent}]
                           </span>
-                          <span className="truncate text-white/85">{entry.action}</span>
+                          <span className="text-white/85 sm:truncate">{entry.action}</span>
                         </div>
                         <span
-                          className={`shrink-0 text-[10px] font-bold uppercase tracking-wider ${
+                          className={`self-end shrink-0 text-[10px] font-bold uppercase tracking-wider sm:self-auto ${
                             entry.status === 'verified' ? 'text-emerald-300' : 'text-white/55'
                           }`}
                         >

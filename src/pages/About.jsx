@@ -74,13 +74,13 @@ export default function About() {
               <img
                 src={aboutBannerImg}
                 alt="Architectural technology grid in deep navy blue with subtle orange highlights"
-                className="studio-image-reveal h-72 w-full object-cover opacity-55 sm:h-88 lg:h-96"
+                className="studio-image-reveal absolute inset-0 h-full w-full object-cover opacity-55"
               />
               <div
                 aria-hidden="true"
                 className="absolute inset-0 bg-gradient-to-r from-[#123B70]/95 via-[#123B70]/80 to-[#123B70]/45"
               />
-              <div className="absolute inset-0 flex items-center px-6 py-8 sm:px-12 lg:px-14">
+              <div className="relative z-10 flex min-h-[19rem] items-center px-5 py-10 sm:min-h-[22rem] sm:px-12 lg:min-h-[24rem] lg:px-14">
                 <div className="max-w-2xl">
                   <Reveal variant="up" delayIndex={0}>
                     <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#F07832]">
@@ -88,7 +88,7 @@ export default function About() {
                     </p>
                   </Reveal>
                   <Reveal variant="up" delayIndex={1}>
-                    <h1 className="font-display text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
+                    <h1 className="font-display text-[clamp(1.65rem,5.5vw,3rem)] font-extrabold leading-tight tracking-tight text-white">
                       Engineering Autonomous Systems for Modern Business.
                     </h1>
                   </Reveal>
@@ -177,7 +177,7 @@ export default function About() {
             description="We structure every engagement around clear deliverables and maintainable architecture."
           />
 
-          <div className="mt-12 grid gap-7 md:grid-cols-3">
+          <div className="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
             {EXPERTISE_CARDS.map((card, idx) => (
               <Reveal key={card.title} variant="slide-up" delayIndex={idx} stepMs={80} className="h-full">
                 <Link
@@ -232,7 +232,7 @@ export default function About() {
                   src={engineeringImg}
                   alt="Structured architectural blocks representing Techwave's five-step engineering process"
                   loading="lazy"
-                  className="aspect-[4/5] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] lg:aspect-[4/5]"
                 />
               </div>
             </Reveal>

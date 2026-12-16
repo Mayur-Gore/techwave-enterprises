@@ -24,7 +24,7 @@ export default function SectionHeading({
         </p>
       )}
       <h2
-        className={`font-display text-3xl font-bold tracking-tight sm:text-4xl ${titleColor}`}
+        className={`font-display text-[clamp(1.65rem,4vw,2.25rem)] leading-tight font-bold tracking-tight ${titleColor}`}
       >
         {title}
       </h2>

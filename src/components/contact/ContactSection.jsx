@@ -31,8 +31,8 @@ export default function ContactSection({
               {description}
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <PrimaryButton href={COMPANY.emailHref}>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+              <PrimaryButton href={COMPANY.emailHref} className="w-full sm:w-auto">
                 <Mail className="h-4 w-4" aria-hidden="true" />
                 <span>Email Us</span>
                 <ArrowUpRight
@@ -41,7 +41,7 @@ export default function ContactSection({
                 />
               </PrimaryButton>
 
-              <SecondaryButton href={COMPANY.whatsappHref} variant="dark" external>
+              <SecondaryButton href={COMPANY.whatsappHref} variant="dark" external className="w-full sm:w-auto">
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 <span>WhatsApp</span>
               </SecondaryButton>
@@ -61,9 +61,9 @@ export default function ContactSection({
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#F07832]/15 text-[#F07832]">
                     <Phone className="h-4 w-4" aria-hidden="true" />
                   </span>
-                  <div>
+                  <div className="min-w-0 flex-1">
                     <p className="text-xs text-white/65">Phone</p>
-                    <p className="text-sm font-semibold text-white">
+                    <p className="truncate text-sm font-semibold text-white">
                       {COMPANY.phoneDisplay}
                     </p>
                   </div>
@@ -76,7 +76,7 @@ export default function ContactSection({
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#F07832]/15 text-[#F07832]">
                     <Mail className="h-4 w-4" aria-hidden="true" />
                   </span>
-                  <div className="min-w-0">
+                  <div className="min-w-0 flex-1">
                     <p className="text-xs text-white/65">Email</p>
                     <p className="truncate text-sm font-semibold text-white">
                       {COMPANY.email}
@@ -93,7 +93,7 @@ export default function ContactSection({
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#F07832]/15 text-[#F07832]">
                     <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   </span>
-                  <div>
+                  <div className="min-w-0 flex-1">
                     <p className="text-xs text-white/65">WhatsApp</p>
                     <p className="text-sm font-semibold text-white">
                       Chat on WhatsApp
