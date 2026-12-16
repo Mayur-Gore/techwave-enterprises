@@ -16,28 +16,36 @@ const PILLAR_ICONS = {
 export default function AgenticShowcase() {
   const prefersReducedMotion = usePrefersReducedMotion();
   const [activeId, setActiveId] = useState(AGENTIC_PILLARS[0].id);
-  const [visibleSteps, setVisibleSteps] = useState(4);
+  const [visibleSteps, setVisibleSteps] = useState(1);
   const [runCounter, setRunCounter] = useState(0);
 
   const active =
     AGENTIC_PILLARS.find((pillar) => pillar.id === activeId) || AGENTIC_PILLARS[0];
   const traceSteps = active.trace || [];
+  const stepCount = traceSteps.length;
+  const effectiveVisibleSteps = prefersReducedMotion ? stepCount : visibleSteps;
 
   useEffect(() => {
-    if (prefersReducedMotion) {
-      setVisibleSteps(traceSteps.length);
-      return undefined;
-    }
+    if (prefersReducedMotion || stepCount <= 1) return undefined;
 
-    setVisibleSteps(1);
-    const timers = traceSteps.slice(1).map((_, idx) =>
+    const timers = Array.from({ length: stepCount - 1 }, (_, idx) =>
       window.setTimeout(() => {
         setVisibleSteps(idx + 2);
       }, (idx + 1) * 320)
     );
 
     return () => timers.forEach((timer) => window.clearTimeout(timer));
-  }, [activeId, runCounter, prefersReducedMotion, traceSteps.length]);
+  }, [activeId, runCounter, prefersReducedMotion, stepCount]);
+
+  const handleSelectPillar = (id) => {
+    setActiveId(id);
+    setVisibleSteps(1);
+  };
+
+  const handleSimulateRun = () => {
+    setVisibleSteps(1);
+    setRunCounter((c) => c + 1);
+  };
 
   return (
     <section
@@ -71,7 +79,7 @@ export default function AgenticShowcase() {
                   role="tab"
                   type="button"
                   aria-selected={isSelected}
-                  onClick={() => setActiveId(pillar.id)}
+                  onClick={() => handleSelectPillar(pillar.id)}
                   className={`group flex items-center gap-3.5 rounded-xl border p-4 text-left transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F07832] ${
                     isSelected
                       ? 'border-[#123B70] bg-[#123B70] text-white shadow-[0_12px_28px_rgba(18,59,112,0.18)]'
@@ -191,7 +199,7 @@ export default function AgenticShowcase() {
                   </div>
                   <button
                     type="button"
-                    onClick={() => setRunCounter((c) => c + 1)}
+                    onClick={handleSimulateRun}
                     className="inline-flex items-center gap-1.5 rounded-md border border-white/20 bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-white transition-colors duration-200 hover:border-[#F07832] hover:bg-[#F07832]"
                   >
                     <Play className="h-3 w-3" aria-hidden="true" />
@@ -201,7 +209,7 @@ export default function AgenticShowcase() {
 
                 <ul className="mt-3.5 space-y-2.5 font-mono text-xs">
                   {traceSteps.map((entry, idx) => {
-                    const isShown = idx < visibleSteps;
+                    const isShown = idx < effectiveVisibleSteps;
                     return (
                       <li
                         key={entry.agent}
