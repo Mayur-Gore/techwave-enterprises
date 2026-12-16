@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #123B70;
+  --color-orange: #F07832;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #F1F5F9;
+  --color-charcoal: #273444;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: #273444;
+    background-color: #FFFFFF;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  /* Accessible keyboard focus indicator */
+  :focus-visible {
+    outline: 2px solid #F07832;
+    outline-offset: 2px;
+  }
+}
+
+/* ==========================================================================
+   Techwave Motion & Reveal System
+   GPU-composited transform & opacity transitions, 180-750ms,
+   strictly respecting prefers-reduced-motion.
+   ========================================================================== */
+
+.reveal {
+  opacity: 0;
+  transition-property: opacity, transform;
+  transition-duration: 620ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-up,
+.reveal-fade-up {
+  transform: translate3d(0, 30px, 0);
+}
+
+.reveal-slide-up {
+  transform: translate3d(0, 48px, 0);
+  transition-duration: 700ms;
+}
+
+.reveal-down {
+  transform: translate3d(0, -24px, 0);
+}
+
+.reveal-left {
+  transform: translate3d(-24px, 0, 0);
+}
+
+.reveal-right {
+  transform: translate3d(24px, 0, 0);
+}
+
+.reveal-scale {
+  transform: scale(0.97);
+}
+
+.reveal-fade {
+  transform: none;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Subtle route entrance transition */
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.page-transition-enter {
+  animation: pageEnter 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Subtle navbar & logo initial fade */
+@keyframes navFadeIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.nav-enter {
+  animation: navFadeIn 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes logoFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.logo-fade-in {
+  animation: logoFadeIn 450ms ease-out both;
+}
+
+/* Restrained ambient tonal shift using only approved palette */
+@keyframes navyShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.bg-navy-animated {
+  background: linear-gradient(125deg, #123B70 0%, #0e2e58 50%, #123B70 100%);
+  background-size: 200% 200%;
+  animation: navyShift 18s ease-in-out infinite;
+}
+
+/* Smooth CSS Grid Accordion for Services Page */
+.accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 300ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease;
+  opacity: 0;
+}
+
+.accordion-content[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+/* Divider line reveal */
+.divider-reveal {
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.divider-reveal.is-visible {
+  transform: scaleX(1);
+}
+
+/* Reduced-motion support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal,
+  .reveal-up,
+  .reveal-fade-up,
+  .reveal-slide-up,
+  .reveal-down,
+  .reveal-left,
+  .reveal-right,
+  .reveal-scale,
+  .reveal-fade {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+
+  .page-transition-enter,
+  .nav-enter,
+  .logo-fade-in,
+  .bg-navy-animated {
+    animation: none !important;
+  }
+
+  .divider-reveal {
+    transform: scaleX(1) !important;
+    transition: none !important;
+  }
+
+  .accordion-content {
+    transition: none !important;
+  }
+}
