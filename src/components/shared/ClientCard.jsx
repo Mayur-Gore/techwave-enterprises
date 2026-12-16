@@ -16,7 +16,7 @@ export default function ClientCard({ client, index = 0, featured = false }) {
         />
 
         {/* Main card surface */}
-        <article className="relative flex h-full flex-col justify-between rounded-2xl border border-[#123B70]/12 bg-white p-7 shadow-sm transition-all duration-200 group-hover:-translate-y-0.5 group-hover:border-[#123B70]/25 group-hover:shadow-md sm:p-8">
+        <article className="relative flex h-full flex-col justify-between rounded-2xl border border-[#123B70]/12 bg-white p-7 shadow-sm transition-all duration-300 group-hover:-translate-y-1 group-hover:border-[#123B70]/25 group-hover:shadow-[0_15px_30px_rgba(18,59,112,0.1)] sm:p-8">
           <div>
             <div className="mb-5 flex items-center justify-between">
               <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#F1F5F9] text-[#123B70] transition-colors duration-200 group-hover:bg-[#F07832]/10 group-hover:text-[#F07832]">

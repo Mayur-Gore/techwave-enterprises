@@ -74,7 +74,7 @@ export default function About() {
               <img
                 src={aboutBannerImg}
                 alt="Architectural technology grid in deep navy blue with subtle orange highlights"
-                className="h-72 w-full object-cover opacity-55 sm:h-88 lg:h-96"
+                className="studio-image-reveal h-72 w-full object-cover opacity-55 sm:h-88 lg:h-96"
               />
               <div
                 aria-hidden="true"

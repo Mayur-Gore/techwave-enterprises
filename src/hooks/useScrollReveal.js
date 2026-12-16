@@ -28,7 +28,7 @@ export function usePrefersReducedMotion() {
  * down replays the reveal smoothly.
  */
 export function useScrollReveal({
-  threshold = 0.1,
+  threshold = 0.13,
   rootMargin = '0px 0px -36px 0px',
   once = false,
 } = {}) {

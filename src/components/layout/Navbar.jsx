@@ -51,7 +51,7 @@ export default function Navbar() {
                   to={item.to}
                   end={item.to === '/'}
                   className={({ isActive }) =>
-                    `relative py-2 text-sm font-semibold transition-colors duration-200 ${
+                    `group relative py-2 text-sm font-semibold transition-colors duration-200 ${
                       isActive
                         ? 'text-[#123B70]'
                         : 'text-[#273444] hover:text-[#123B70]'
@@ -63,8 +63,10 @@ export default function Navbar() {
                       <span>{item.label}</span>
                       <span
                         aria-hidden="true"
-                        className={`absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-[#F07832] transition-all duration-200 ${
-                          isActive ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0'
+                        className={`absolute inset-x-0 -bottom-0.5 h-0.5 origin-left rounded-full bg-[#F07832] transition-all duration-300 ${
+                          isActive
+                            ? 'scale-x-100 opacity-100'
+                            : 'scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-65'
                         }`}
                       />
                     </>
@@ -76,7 +78,7 @@ export default function Navbar() {
 
           <Link
             to="/#contact"
-            className="inline-flex items-center justify-center rounded-lg bg-[#F07832] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#F07832]/90 hover:shadow-md active:translate-y-0"
+            className="inline-flex items-center justify-center rounded-lg bg-[#F07832] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:-translate-y-[3px] hover:bg-[#F07832]/90 hover:shadow-[0_10px_25px_rgba(240,120,50,0.35)] active:translate-y-0"
           >
             Let&apos;s Talk
           </Link>

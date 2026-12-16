@@ -38,14 +38,14 @@
 .reveal {
   opacity: 0;
   transition-property: opacity, transform;
-  transition-duration: 620ms;
-  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  transition-duration: 700ms;
+  transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
   will-change: opacity, transform;
 }
 
 .reveal-up,
 .reveal-fade-up {
-  transform: translate3d(0, 30px, 0);
+  transform: translate3d(0, 35px, 0);
 }
 
 .reveal-slide-up {
@@ -167,6 +167,164 @@
   transform: scaleX(1);
 }
 
+/* ==========================================================================
+   SK Wheels-Inspired Signature Animations
+   ========================================================================== */
+
+/* 1. Initial Page Splash Loader */
+@keyframes scaleUp {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes loaderOut {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background-color: #123B70;
+  pointer-events: none;
+  animation: loaderOut 450ms 750ms ease forwards;
+}
+
+.page-loader-inner {
+  transform: scale(0);
+  animation: scaleUp 480ms 80ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+/* 2. Staggered Hero Word & Text Entrance */
+@keyframes wordIn {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-word {
+  display: block;
+  opacity: 0;
+  transform: translate3d(0, 35px, 0);
+  animation: wordIn 750ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+.hero-text-enter {
+  opacity: 0;
+  transform: translate3d(0, 15px, 0);
+  animation: wordIn 600ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+.hero-actions-enter {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  animation: wordIn 600ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+.delay-1 {
+  animation-delay: 150ms !important;
+}
+
+.delay-2 {
+  animation-delay: 300ms !important;
+}
+
+.delay-3 {
+  animation-delay: 450ms !important;
+}
+
+.delay-4 {
+  animation-delay: 600ms !important;
+}
+
+/* 3. Hero Visual Clip-Path + Scale Reveal */
+@keyframes visualClipReveal {
+  to {
+    clip-path: inset(0);
+    transform: scale(1);
+  }
+}
+
+.hero-visual-reveal {
+  clip-path: inset(0 100% 0 0);
+  transform: scale(1.1);
+  animation: visualClipReveal 1500ms 200ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+@keyframes studioImageReveal {
+  0% {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.studio-image-reveal {
+  opacity: 0;
+  animation: studioImageReveal 1400ms 150ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+/* 4. Continuous Ambient Orbital Ring & Floating Cards */
+@keyframes orbitalSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.orbital-ring {
+  animation: orbitalSpin 20s linear infinite;
+}
+
+@keyframes floatBob {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -11px, 0);
+  }
+}
+
+.float-card {
+  animation: floatBob 4s ease-in-out infinite;
+}
+
+.float-card-delayed {
+  animation: floatBob 4s ease-in-out -2s infinite;
+}
+
+/* 5. Infinite Horizontal Marquee */
+@keyframes marqueeScroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 24s linear infinite;
+}
+
+.marquee-container:hover .marquee-track {
+  animation-play-state: paused;
+}
+
 /* Reduced-motion support */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -191,8 +349,36 @@
   .page-transition-enter,
   .nav-enter,
   .logo-fade-in,
-  .bg-navy-animated {
+  .bg-navy-animated,
+  .page-loader,
+  .page-loader-inner,
+  .hero-word,
+  .hero-text-enter,
+  .hero-actions-enter,
+  .hero-visual-reveal,
+  .studio-image-reveal,
+  .orbital-ring,
+  .float-card,
+  .float-card-delayed,
+  .marquee-track {
     animation: none !important;
+  }
+
+  .hero-word,
+  .hero-text-enter,
+  .hero-actions-enter,
+  .studio-image-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .hero-visual-reveal {
+    clip-path: inset(0) !important;
+    transform: none !important;
+  }
+
+  .page-loader {
+    display: none !important;
   }
 
   .divider-reveal {

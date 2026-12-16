@@ -5,6 +5,7 @@ import automationImg from '../assets/images/automation-abstract.jpg';
 import { Link } from 'react-router-dom';
 import ContactSection from '../components/contact/ContactSection';
 import ClientCard from '../components/shared/ClientCard';
+import MarqueeStrip from '../components/shared/MarqueeStrip';
 import PrimaryButton from '../components/shared/PrimaryButton';
 import Reveal from '../components/shared/Reveal';
 import SecondaryButton from '../components/shared/SecondaryButton';
@@ -41,68 +42,68 @@ export default function Home() {
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
           {/* Left Column: Unchanged Brand Copy & CTAs */}
           <div className="lg:col-span-5">
-            <Reveal variant="up" delayIndex={0}>
-              <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#123B70]/12 bg-[#F1F5F9] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#123B70]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#F07832]" aria-hidden="true" />
-                SOFTWARE &bull; AI &bull; DIGITAL SOLUTIONS
-              </p>
-            </Reveal>
+            <p className="hero-text-enter delay-1 mb-4 inline-flex items-center gap-2 rounded-full border border-[#123B70]/12 bg-[#F1F5F9] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#123B70]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#F07832]" aria-hidden="true" />
+              SOFTWARE &bull; AI &bull; DIGITAL SOLUTIONS
+            </p>
 
-            <Reveal variant="up" delayIndex={1}>
-              <h1 className="font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-[#123B70] sm:text-5xl">
-                Engineering Intelligent Digital Solutions.
-              </h1>
-            </Reveal>
+            <h1 className="font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-[#123B70] sm:text-5xl">
+              <span className="hero-word delay-1">Engineering</span>
+              <span className="hero-word delay-2">Intelligent</span>
+              <span className="hero-word delay-3 text-[#F07832]">Digital Solutions.</span>
+            </h1>
 
-            <Reveal variant="up" delayIndex={2}>
-              <p className="mt-5 max-w-lg text-base leading-relaxed text-[#273444] sm:text-lg">
-                Techwave Enterprises builds modern web applications, custom software, and
-                AI-powered solutions that help businesses innovate, automate, and grow.
-              </p>
-            </Reveal>
+            <p className="hero-text-enter delay-3 mt-5 max-w-lg text-base leading-relaxed text-[#273444] sm:text-lg">
+              Techwave Enterprises builds modern web applications, custom software, and
+              AI-powered solutions that help businesses innovate, automate, and grow.
+            </p>
 
-            <Reveal variant="up" delayIndex={3}>
-              <div className="mt-8 flex flex-wrap items-center gap-3.5">
-                <PrimaryButton href="#contact">
-                  <span>Discuss Your Project</span>
-                  <ArrowRight
-                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
-                    aria-hidden="true"
-                  />
-                </PrimaryButton>
-                <SecondaryButton to="/services" variant="light">
-                  <span>Explore Our Services</span>
-                </SecondaryButton>
-              </div>
-            </Reveal>
+            <div className="hero-actions-enter delay-4 mt-8 flex flex-wrap items-center gap-3.5">
+              <PrimaryButton href="#contact">
+                <span>Discuss Your Project</span>
+                <ArrowRight
+                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </PrimaryButton>
+              <SecondaryButton to="/services" variant="light">
+                <span>Explore Our Services</span>
+              </SecondaryButton>
+            </div>
           </div>
 
           {/* Center Column: Minimalist Dummy Robot Visual */}
-          <div className="flex justify-center lg:col-span-4">
-            <Reveal variant="scale" delayIndex={1} className="w-full max-w-sm">
+          <div className="relative flex justify-center lg:col-span-4">
+            <div
+              aria-hidden="true"
+              className="orbital-ring pointer-events-none absolute -top-4 -right-6 h-64 w-64 rounded-full border border-[#123B70]/15 sm:h-72 sm:w-72"
+            >
+              <span className="absolute top-1/2 -left-1.5 h-2.5 w-2.5 -translate-y-1/2 rounded-full bg-[#F07832]/75" />
+            </div>
+            <div className="w-full max-w-sm">
               <div className="group relative mx-auto overflow-hidden bg-white">
                 <img
                   src={heroRobotImg}
                   alt="Minimalist humanoid AI robot bust representing intelligent software and automation"
-                  className="mx-auto aspect-square w-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+                  className="hero-visual-reveal mx-auto aspect-square w-full object-contain transition-transform duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:scale-105"
                 />
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white via-white/70 to-transparent"
                 />
               </div>
-            </Reveal>
+            </div>
           </div>
 
           {/* Right Column: Capability Prompt Stack & Editorial Callout */}
           <div className="flex flex-col gap-6 lg:col-span-3">
             <Reveal variant="up" delayIndex={2}>
-              <div className="rounded-2xl border border-[#123B70]/12 bg-white p-4 shadow-sm">
+              <div className="float-card rounded-2xl border border-[#123B70]/12 bg-white p-4 shadow-sm">
                 <Link
                   to="/services#web-application-development"
-                  className="group flex items-center gap-3 rounded-xl border border-[#123B70]/10 bg-[#F1F5F9]/70 p-3 transition-all duration-200 hover:border-[#F07832]"
+                  className="group flex items-center gap-3 rounded-xl border border-[#123B70]/10 bg-[#F1F5F9]/70 p-3 transition-all duration-300 hover:border-[#F07832]"
                 >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#123B70] text-white transition-colors duration-200 group-hover:bg-[#F07832]">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#123B70] text-white transition-all duration-500 group-hover:rotate-[30deg] group-hover:scale-110 group-hover:bg-[#F07832]">
                     <Bot className="h-4 w-4" aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
@@ -119,7 +120,7 @@ export default function Home() {
                   <li>
                     <Link
                       to="/services#ai-agents-agentic-development"
-                      className="block text-[#273444]/85 transition-colors duration-150 hover:text-[#F07832]"
+                      className="block text-[#273444]/85 transition-colors duration-200 hover:text-[#F07832]"
                     >
                       AI Agents &amp; Agentic Workflows
                     </Link>
@@ -127,7 +128,7 @@ export default function Home() {
                   <li>
                     <Link
                       to="/services#ai-workflow-automation"
-                      className="block text-[#273444]/65 transition-colors duration-150 hover:text-[#F07832]"
+                      className="block text-[#273444]/65 transition-colors duration-200 hover:text-[#F07832]"
                     >
                       AI &amp; Workflow Automation
                     </Link>
@@ -135,7 +136,7 @@ export default function Home() {
                   <li>
                     <Link
                       to="/services#cloud-api-development"
-                      className="block text-[#273444]/45 transition-colors duration-150 hover:text-[#F07832]"
+                      className="block text-[#273444]/45 transition-colors duration-200 hover:text-[#F07832]"
                     >
                       Cloud &amp; API Development
                     </Link>
@@ -145,7 +146,7 @@ export default function Home() {
             </Reveal>
 
             <Reveal variant="up" delayIndex={3}>
-              <div className="rounded-2xl border border-[#123B70]/12 bg-[#F1F5F9]/60 p-5">
+              <div className="float-card-delayed rounded-2xl border border-[#123B70]/12 bg-[#F1F5F9]/60 p-5 shadow-sm">
                 <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#F07832]">
                   Powering Your Industry.
                 </p>
@@ -158,6 +159,8 @@ export default function Home() {
         </div>
       </section>
 
+      <MarqueeStrip />
+
       {/* Section 2: About Preview */}
       <section className="bg-[#F1F5F9]/70 py-16 sm:py-22">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
@@ -168,7 +171,7 @@ export default function Home() {
                   src={engineeringImg}
                   alt="Modular engineering layers representing scalable web and software architecture"
                   loading="lazy"
-                  className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  className="aspect-[16/10] w-full object-cover saturate-[0.85] transition-all duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:scale-110 group-hover:saturate-100"
                 />
               </div>
             </Reveal>
@@ -178,7 +181,7 @@ export default function Home() {
                   src={automationImg}
                   alt="Connected workflow nodes representing practical AI automation"
                   loading="lazy"
-                  className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  className="aspect-[4/3] w-full object-cover saturate-[0.85] transition-all duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:scale-110 group-hover:saturate-100"
                 />
               </div>
             </Reveal>

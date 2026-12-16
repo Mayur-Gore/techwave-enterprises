@@ -3,9 +3,9 @@
  */
 
 export const MOTION_TIMING = {
-  micro: 200,
+  micro: 250,
   route: 260,
-  reveal: 600,
+  reveal: 700,
   staggerStep: 75,
 };
 

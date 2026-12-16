@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
+import PageLoader from './components/shared/PageLoader';
 
 const Home = lazy(() => import('./pages/Home'));
 const Services = lazy(() => import('./pages/Services'));
@@ -45,6 +46,7 @@ function RouteFallback() {
 export default function App() {
   return (
     <BrowserRouter>
+      <PageLoader />
       <ScrollManager />
       <div className="flex min-h-screen flex-col bg-white text-[#273444]">
         <a

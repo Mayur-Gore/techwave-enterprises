@@ -16,7 +16,7 @@ export default function SecondaryButton({
   external = false,
   ...props
 }) {
-  const classes = `group inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F07832] ${
+  const classes = `group inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold transition-all duration-300 hover:-translate-y-[3px] hover:shadow-md active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F07832] ${
     VARIANT_STYLES[variant] || VARIANT_STYLES.light
   } ${className}`;
 
